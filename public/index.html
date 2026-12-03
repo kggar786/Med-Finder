@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16845b">
+  <meta name="description" content="Search medicines and compare sample prices across pharmacies in Nashik.">
+  <title>MedFinder — Find your medicine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="MedFinder home">
+      <span class="brand-mark"><span></span><span></span></span>
+      <span>Med<span>Finder</span><small>MEDICINE DISCOVERY</small></span>
+    </a>
+    <nav class="top-nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#pharmacies" class="nav-link">Pharmacies</a>
+      <a href="#about" class="nav-link">About</a>
+    </nav>
+    <span class="city-pill"><span class="pulse"></span> Nashik, MH</span>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LOCAL MEDICINE GUIDE</div>
+        <h1>Find your medicine.<br><span>Compare with confidence.</span></h1>
+        <p class="hero-subtitle">Search medicine details and explore listed pharmacy prices in one simple place.</p>
+        <form id="search-form" class="search-bar">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.5 4.5"></path></svg>
+          <input id="search-input" type="search" placeholder="Search medicine, brand or composition..." autocomplete="off" aria-label="Search medicines">
+          <button type="submit">Search <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="popular-searches"><span>Popular:</span>
+          <button data-search="paracetamol">Paracetamol</button>
+          <button data-search="pantoprazole">Pantoprazole</button>
+          <button data-search="vitamin">Vitamins</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-glow"></div>
+        <div class="art-card art-card-back"><div class="tiny-line"></div><div class="tiny-line short"></div><div class="mini-pill"></div></div>
+        <div class="art-card art-card-front">
+          <div class="art-top"><span class="art-cross">+</span><span class="art-dots">•••</span></div>
+          <div class="art-bottle"><div class="bottle-cap"></div><div class="bottle-body"><span class="bottle-cross">+</span><span class="bottle-label">CARE<br><small>EVERY DAY</small></span></div></div>
+          <div class="art-caption"><strong>Care made simpler</strong><span>Medicine information, clearly.</span></div>
+        </div>
+        <div class="float-chip chip-one"><span class="chip-icon">✓</span><span><b>Easy search</b><small>Find in seconds</small></span></div>
+        <div class="float-chip chip-two"><span class="chip-rupee">₹</span><span><b>Price overview</b><small>Compare listed offers</small></span></div>
+        <div class="art-spark spark-one">✳</div><div class="art-spark spark-two">✦</div>
+      </div>
+    </section>
+
+    <div class="demo-notice"><span class="notice-icon">i</span><span><strong>College project demo:</strong> pharmacy prices, discounts, addresses and phone numbers may be sample data. Verify with the pharmacy before making a purchase.</span></div>
+
+    <section class="section categories-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">BROWSE BY NEED</div><h2>Explore categories</h2></div>
+        <button class="text-action" id="clear-category">View all medicines <span>→</span></button>
+      </div>
+      <div class="category-grid" id="category-grid">
+        <button class="category-card" data-category="Fever &amp; Pain Relief"><span class="category-icon coral">✚</span><span><b>Fever &amp; Pain</b><small>Common relief products</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Cold &amp; Cough"><span class="category-icon blue">☁</span><span><b>Cold &amp; Cough</b><small>Respiratory care</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Acidity &amp; Digestion"><span class="category-icon orange">◉</span><span><b>Acidity &amp; Digestion</b><small>Digestive care</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Vitamins &amp; Supplements"><span class="category-icon purple">✳</span><span><b>Vitamins</b><small>Vitamins &amp; supplements</small></span><span class="category-arrow">↗</span></button>
+        <button class="category-card" data-category="Everyday Healthcare"><span class="category-icon green">♡</span><span><b>Everyday Healthcare</b><small>Daily health essentials</small></span><span class="category-arrow">↗</span></button>
+      </div>
+    </section>
+
+    <section id="results-section" class="section results-section">
+      <div class="section-heading results-heading">
+        <div><div class="eyebrow" id="results-eyebrow">MEDICINE DIRECTORY</div><h2 id="results-title">Browse medicines</h2><p class="section-subtitle" id="results-subtitle">Search the catalogue or choose a category to get started.</p></div>
+        <span id="results-count" class="result-count">Loading…</span>
+      </div>
+      <div id="results-status" class="status-message" role="status" aria-live="polite">Loading medicines…</div>
+      <div id="medicine-grid" class="medicine-grid"></div>
+      <button id="load-more" class="load-more hidden">Load more medicines</button>
+    </section>
+
+    <section id="pharmacies" class="section pharmacies-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">LOCAL DIRECTORY</div><h2>Pharmacy listings</h2><p class="section-subtitle">Browse the pharmacies configured in this demo.</p></div>
+      </div>
+      <div id="pharmacy-grid" class="pharmacy-grid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </section>
+
+    <section id="about" class="about-strip">
+      <div class="about-mark">+</div><div><h3>Medicine information, made easier.</h3><p>MedFinder is a student project for discovering catalogue entries and comparing listed pharmacy prices.</p></div><a href="#home" class="about-link">Start searching ↑</a>
+    </section>
+  </main>
+
+  <footer class="site-footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><span></span><span></span></span><span>Med<span>Finder</span><small>MEDICINE DISCOVERY</small></span></a><p>For informational and academic demonstration purposes only. Not a substitute for professional medical advice.</p><span>© <span id="year"></span> MedFinder</span></footer>
+
+  <div id="detail-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close-modal></div>
+    <article class="modal-panel">
+      <button class="modal-close" aria-label="Close medicine details" data-close-modal>×</button>
+      <div id="modal-content"></div>
+    </article>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
